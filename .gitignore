@@ -1,0 +1,57 @@
+# --- secrets (NEVER commit these) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- python ---
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- generated data ---
+# Raw social/news dumps are bulky and re-fetchable -> keep folders, not files.
+data/raw/*
+data/processed/*
+data/cache/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/cache/.gitkeep
+# Results ARE committed (assessment evidence: metrics, report, forecast).
+# The full per-row predictions.csv is large and regenerable, so it is ignored.
+data/results/*
+!data/results/.gitkeep
+!data/results/evaluation.csv
+!data/results/final_report.csv
+!data/results/next_session_forecast.csv
+
+# --- models / HF cache ---
+models/*
+!models/.gitkeep
+.cache/
+*.joblib
+*.pkl
+
+# --- docs assets: keep screenshots, drop temp captures ---
+docs/screenshots/*.tmp
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+streamlit.log
+*.log

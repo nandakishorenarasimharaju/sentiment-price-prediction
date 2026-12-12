@@ -1,0 +1,42 @@
+# -----------------------------------------------------------------------------
+# requirements.txt  --  Sentiment-Based Stock Prediction Agent
+#
+# Tested with Python 3.11–3.13.
+#
+# NOTE on PyTorch: there is no torch wheel for Python 3.13 on Intel (x86_64)
+# macOS, so the transformer sentiment back-end is OPTIONAL. sentiment.py
+# degrades gracefully:
+#   * if transformers + torch import  -> multilingual DistilBERT model
+#   * otherwise                        -> lexicon fallback (VADER + CJK/KO)
+# -----------------------------------------------------------------------------
+
+# --- core data ---
+pandas>=2.2
+numpy>=2.0
+python-dotenv>=1.0
+
+# --- market data ---
+yfinance>=0.2.50
+requests>=2.31
+
+# --- social scraping (Apify) ---
+apify-client>=1.8
+
+# --- news (Exa) ---
+exa-py>=1.7
+
+# --- ML (StandardScaler -> RidgeCV models) ---
+scikit-learn>=1.5
+
+# --- NLP sentiment (lexicon fallback; always works) ---
+vaderSentiment>=3.3.2
+
+# --- OPTIONAL transformer sentiment (install only if a torch wheel exists
+#     for your platform, e.g. Apple Silicon or Linux). Not required.
+# transformers>=4.44
+# torch>=2.4
+# sentencepiece>=0.2
+
+# --- dashboard ---
+streamlit>=1.38
+plotly>=5.24
